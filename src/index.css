@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 30% 20%;
+
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 175 60% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 150 60% 42%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 10%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.75rem;
+
+    --glass: 0 0% 100% / 0.35;
+    --glass-border: 0 0% 100% / 0.45;
+    --glass-shadow: 220 60% 50% / 0.08;
+    --glass-inner-glow: 0 0% 100% / 0.7;
+    --glass-refraction: 220 70% 60% / 0.04;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 30% 20%;
+    --sidebar-primary: 220 70% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 95%;
+    --sidebar-accent-foreground: 220 30% 20%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 220 70% 50%;
+
+    /* Subject colors */
+    --subject-1: 220 70% 55%;
+    --subject-2: 175 60% 45%;
+    --subject-3: 280 55% 55%;
+    --subject-4: 340 65% 55%;
+    --subject-5: 38 85% 55%;
+    --subject-6: 150 55% 45%;
+    --subject-7: 200 65% 50%;
+    --subject-8: 15 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* Apple-style mesh gradient background */
+.apple-mesh-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, hsl(220 70% 50% / 0.1), transparent),
+    radial-gradient(ellipse 60% 50% at 90% 80%, hsl(175 60% 45% / 0.09), transparent),
+    radial-gradient(ellipse 70% 40% at 50% 10%, hsl(280 55% 55% / 0.07), transparent),
+    radial-gradient(ellipse 50% 60% at 80% 30%, hsl(38 85% 55% / 0.05), transparent),
+    radial-gradient(ellipse 40% 30% at 30% 70%, hsl(340 65% 55% / 0.04), transparent),
+    hsl(var(--background));
+}
+
+/* Apple-style floating orbs */
+.apple-orbs::before,
+.apple-orbs::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 20s ease-in-out infinite;
+}
+.apple-orbs::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, hsl(220 70% 60% / 0.18), hsl(280 55% 55% / 0.05) 50%, transparent 70%);
+  top: -120px;
+  left: -120px;
+}
+.apple-orbs::after {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, hsl(175 60% 50% / 0.15), hsl(38 85% 55% / 0.04) 50%, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -10s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(40px, -30px) scale(1.08); }
+  50% { transform: translate(-15px, 25px) scale(0.95); }
+  75% { transform: translate(25px, 10px) scale(1.03); }
+}
+
+/* Shimmer animation for glass elements */
+@keyframes glassShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.glass-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.glass-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    hsl(0 0% 100% / 0.15) 45%,
+    hsl(0 0% 100% / 0.25) 50%,
+    hsl(0 0% 100% / 0.15) 55%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+  animation: glassShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@layer components {
+  .glass-card {
+    @apply rounded-2xl relative;
+    background: hsl(var(--glass));
+    backdrop-filter: blur(50px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow:
+      0 8px 40px hsl(var(--glass-shadow)),
+      0 2px 4px hsl(var(--glass-inner-glow)) inset,
+      0 -1px 2px hsl(var(--glass-refraction)) inset,
+      0 0 0 0.5px hsl(0 0% 100% / 0.2) inset;
+  }
+
+  .glass-card:hover {
+    box-shadow:
+      0 12px 48px hsl(220 60% 50% / 0.1),
+      0 2px 4px hsl(var(--glass-inner-glow)) inset,
+      0 -1px 2px hsl(var(--glass-refraction)) inset,
+      0 0 0 0.5px hsl(0 0% 100% / 0.25) inset;
+  }
+
+  .glass-card-solid {
+    @apply rounded-2xl;
+    background: hsl(0 0% 100% / 0.65);
+    backdrop-filter: blur(60px) saturate(200%);
+    -webkit-backdrop-filter: blur(60px) saturate(200%);
+    border: 1px solid hsl(0 0% 100% / 0.5);
+    box-shadow:
+      0 4px 30px hsl(var(--glass-shadow)),
+      0 2px 4px hsl(var(--glass-inner-glow)) inset,
+      0 0 0 0.5px hsl(0 0% 100% / 0.15) inset;
+  }
+
+  .glass-card-glow {
+    @apply rounded-2xl relative overflow-hidden;
+    background: hsl(var(--glass));
+    backdrop-filter: blur(50px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    border: 1px solid hsl(0 0% 100% / 0.4);
+    box-shadow:
+      0 8px 40px hsl(var(--glass-shadow)),
+      0 2px 4px hsl(var(--glass-inner-glow)) inset;
+  }
+  .glass-card-glow::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.6), transparent);
+  }
+
+  .glass-input {
+    @apply rounded-xl px-4 py-2.5 text-sm transition-all duration-300;
+    background: hsl(0 0% 100% / 0.5);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid hsl(0 0% 100% / 0.45);
+    box-shadow:
+      0 1px 4px hsl(220 30% 50% / 0.06) inset,
+      0 0 0 0.5px hsl(0 0% 100% / 0.15) inset;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary/30;
+  }
+
+  .glass-button {
+    @apply px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-300;
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 2px 8px hsl(220 30% 50% / 0.08);
+    @apply hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.97] active:translate-y-0;
+  }
+
+  .subject-tag {
+    @apply px-2.5 py-1 rounded-lg text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .progress-bar {
+    @apply h-2.5 rounded-full overflow-hidden;
+    background: hsl(var(--muted));
+    box-shadow: 0 1px 3px hsl(220 30% 50% / 0.08) inset;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+    box-shadow: 0 0 8px hsl(220 70% 50% / 0.3);
+  }
+
+  .timetable-cell {
+    @apply p-2 rounded-xl min-h-[72px] transition-all duration-200 cursor-pointer;
+    border: 1px solid hsl(var(--glass-border));
+    background: hsl(0 0% 100% / 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    @apply hover:shadow-lg hover:border-primary/30 hover:bg-primary/5 hover:-translate-y-0.5;
+  }
+
+  .lab-cell {
+    @apply col-span-2 bg-accent/10 border-accent/30 border-2;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
